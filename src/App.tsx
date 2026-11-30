@@ -5,20 +5,21 @@ import type { JsonLine, FileData, ViewTab } from "./viewer-types";
 import { getModelContext, registerViewerTools, type ViewerState } from "./webmcp";
 import styles from "./App.module.css";
 import {
-  ArrowDownAz,
-  ArrowUpAz,
-  Check,
-  Copy,
-  FileUp,
-  ListChevronsDownUp,
-  ListChevronsUpDown,
-  Search,
-  File,
-  ChevronRight,
-  ChevronDown,
-  ArrowUp,
-  ArrowDown,
-} from "lucide-react";
+  IconSortAscendingLetters,
+  IconSortDescendingLetters,
+  IconCheck,
+  IconCopy,
+  IconFileUpload,
+  IconPlus,
+  IconArrowsMoveVertical,
+  IconFold,
+  IconSearch,
+  IconFile,
+  IconChevronRight,
+  IconChevronDown,
+  IconArrowUp,
+  IconArrowDown,
+} from "@tabler/icons-react";
 
 // Format byte size
 function formatBytes(bytes: number): string {
@@ -113,11 +114,16 @@ function TreeNode({
         onClick={handleClick}
       >
         {isExpandable ? (
-          <button className={styles["treeToggle"]} onClick={handleToggle}>
+          <button
+            className={styles["treeToggle"]}
+            onClick={handleToggle}
+            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${keyName}`}
+            aria-expanded={isExpanded}
+          >
             {isExpanded ? (
-              <ChevronDown size={12} />
+              <IconChevronDown aria-hidden="true" size={12} />
             ) : (
-              <ChevronRight size={12} />
+              <IconChevronRight aria-hidden="true" size={12} />
             )}
           </button>
         ) : (
@@ -372,9 +378,9 @@ function TreeView({ data, externalSelectedPath, onPathChange }: TreeViewProps) {
             title={isAllExpanded ? "Collapse All" : "Expand All"}
           >
             {isAllExpanded ? (
-              <ListChevronsUpDown size={14} />
+              <IconFold aria-hidden="true" size={14} />
             ) : (
-              <ListChevronsDownUp size={14} />
+              <IconArrowsMoveVertical aria-hidden="true" size={14} />
             )}
           </button>
         </div>
@@ -406,7 +412,7 @@ function TreeView({ data, externalSelectedPath, onPathChange }: TreeViewProps) {
               className={`${styles["copyBtn"]} ${copied ? styles["copied"] : ""}`}
               onClick={() => handleCopy(formattedValue)}
             >
-              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? <IconCheck aria-hidden="true" size={14} /> : <IconCopy aria-hidden="true" size={14} />}
               {copied ? "Copied!" : "Copy"}
             </button>
           )}
@@ -980,7 +986,7 @@ export default function App() {
       {isDragging && (
         <div className={styles["dragOverlay"]}>
           <div className={styles["dragOverlayContent"]}>
-            <FileUp size={48} />
+            <IconFileUpload aria-hidden="true" size={48} />
             <p>Drop file to add new tab</p>
           </div>
         </div>
@@ -999,17 +1005,7 @@ export default function App() {
           {files.length > 0 && (
             <>
               <label className={styles["addFileBtn"]}>
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                </svg>
+                <IconPlus aria-hidden="true" size={16} />
                 Add File
                 <input
                   type="file"
@@ -1085,7 +1081,7 @@ export default function App() {
           >
             <div className={styles["dropContent"]}>
               <div className={styles["dropIcon"]}>
-                <FileUp size={56} />
+                <IconFileUpload aria-hidden="true" size={56} />
               </div>
               <p className={styles["dropText"]}>
                 Drag & drop a <strong>.jsonl</strong> file here
@@ -1115,7 +1111,7 @@ export default function App() {
                 <span>Objects</span>
                 <div className={styles["leftPanelControls"]}>
                   <div className={styles["filterBarInline"]}>
-                    <Search size={14} />
+                    <IconSearch aria-hidden="true" size={14} />
                     <input
                       type="text"
                       className={styles["filterInputInline"]}
@@ -1143,9 +1139,9 @@ export default function App() {
                     title={`Sort ${sortOrder === "asc" ? "Descending" : "Ascending"}`}
                   >
                     {sortOrder === "asc" ? (
-                      <ArrowDownAz size={16} />
+                      <IconSortAscendingLetters aria-hidden="true" size={16} />
                     ) : (
-                      <ArrowUpAz size={16} />
+                      <IconSortDescendingLetters aria-hidden="true" size={16} />
                     )}
                   </button>
                 </div>
@@ -1209,7 +1205,7 @@ export default function App() {
                           disabled={isAtFirst}
                           title="Previous (Up Arrow)"
                         >
-                          <ArrowUp size={14} />
+                          <IconArrowUp aria-hidden="true" size={14} />
                         </button>
                         <button
                           className={`${styles["copyBtn"]} ${isAtLast ? styles["disabledBtn"] : ""}`}
@@ -1218,7 +1214,7 @@ export default function App() {
                           disabled={isAtLast}
                           title="Next (Down Arrow)"
                         >
-                          <ArrowDown size={14} />
+                          <IconArrowDown aria-hidden="true" size={14} />
                         </button>
                       </div>
                       {viewTab !== "tree" && (
@@ -1232,7 +1228,7 @@ export default function App() {
                             )
                           }
                         >
-                          {copied ? <Check size={14} /> : <Copy size={14} />}
+                          {copied ? <IconCheck aria-hidden="true" size={14} /> : <IconCopy aria-hidden="true" size={14} />}
                           {copied ? "Copied!" : "Copy"}
                         </button>
                       )}
@@ -1269,7 +1265,7 @@ export default function App() {
                 </>
               ) : (
                 <div className={styles["emptyDetail"]}>
-                  <File size={64} />
+                  <IconFile aria-hidden="true" size={64} />
                   <p>Select an object to view details</p>
                 </div>
               )}
